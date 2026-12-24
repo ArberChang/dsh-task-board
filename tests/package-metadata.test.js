@@ -142,6 +142,9 @@ test('Chinese and English READMEs are complete, linked to each other, and share 
     assert.ok(readme.includes('https://img.shields.io/badge/DeepSeek%20Harness-plugin-7c3aed'))
     assert.ok(readme.includes('https://img.shields.io/badge/License-MIT-22c55e'))
     assert.ok(readme.includes('https://img.shields.io/github/stars/ArberChang/dsh-task-board?style=social'))
+    const badgeLines = readme.split('\n').filter(line => line.startsWith('[!['))
+    assert.equal(badgeLines.length, 1, 'all badges must share one physical line so breaks:true cannot stack them')
+    assert.equal((badgeLines[0].match(/\[!\[/g) || []).length, 5)
     for (const shot of ['board', 'gantt', 'archive']) {
       assert.ok(readme.includes(`(assets/screenshots/${shot}.png)`), `README must embed ${shot}.png`)
     }

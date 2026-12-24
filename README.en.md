@@ -6,11 +6,7 @@
 
 A local-first daily task manager plugin for DeepSeek Harness · Drag-and-drop Kanban · Gantt timeline · Permanent local archive
 
-[![DeepSeek Harness plugin](https://img.shields.io/badge/DeepSeek%20Harness-plugin-7c3aed?style=flat)](https://github.com/ArberChang/dsh-task-board)
-[![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=flat)](LICENSE)
-[![DSH 0.3.x | 0.4.x](https://img.shields.io/badge/DSH-0.3.x%20%7C%200.4.x-2563eb?style=flat)](#compatibility)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-22c55e?style=flat)](https://github.com/ArberChang/dsh-task-board/pulls)
-[![GitHub stars](https://img.shields.io/github/stars/ArberChang/dsh-task-board?style=social)](https://github.com/ArberChang/dsh-task-board/stargazers)
+[![DeepSeek Harness plugin](https://img.shields.io/badge/DeepSeek%20Harness-plugin-7c3aed?style=flat)](https://github.com/ArberChang/dsh-task-board) [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=flat)](LICENSE) [![DSH 0.3.x | 0.4.x](https://img.shields.io/badge/DSH-0.3.x%20%7C%200.4.x-2563eb?style=flat)](#compatibility) [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-22c55e?style=flat)](https://github.com/ArberChang/dsh-task-board/pulls) [![GitHub stars](https://img.shields.io/github/stars/ArberChang/dsh-task-board?style=social)](https://github.com/ArberChang/dsh-task-board/stargazers)
 
 [简体中文](README.md) | English
 
