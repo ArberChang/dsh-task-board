@@ -12,7 +12,7 @@ test('package metadata is publish-ready and matches the repository and license',
   assert.equal(packageJson.name, 'dsh-task-board')
   assert.equal(packageJson.private, undefined, 'a publishable package must not be private')
   assert.match(packageJson.version, /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/)
-  assert.equal(packageJson.version, '1.1.2')
+  assert.equal(packageJson.version, '1.1.3')
   assert.equal(packageJson.license, 'MIT')
   assert.equal(packageJson.author, 'ArberChang')
   assert.equal(packageJson.repository?.type, 'git')
@@ -48,7 +48,8 @@ test('package metadata is publish-ready and matches the repository and license',
   assert.match(readText('.gitignore'), /node_modules\/[\s\S]*\*\.tgz/)
   const changelog = readText('CHANGELOG.md')
   assert.ok(changelog.includes(`## [${packageJson.version}]`), 'CHANGELOG must contain the current package version')
-  assert.ok(changelog.includes('## [1.1.1]'), 'CHANGELOG must retain the previous release')
+  assert.ok(changelog.includes('## [1.1.2]'), 'CHANGELOG must retain the previous release')
+  assert.ok(changelog.includes('## [1.1.1]'), 'CHANGELOG must retain the sidebar-fix release')
   assert.ok(changelog.includes('## [1.1.0]'), 'CHANGELOG must retain the initial 1.1 line')
   assert.ok(readText('README.md').includes(`dsh plugin add dsh-task-board@${packageJson.version}`))
   assert.ok(readText('README.en.md').includes(`dsh plugin add dsh-task-board@${packageJson.version}`))
@@ -146,16 +147,20 @@ test('Chinese and English READMEs are complete, linked to each other, and share 
   assert.ok(zh.includes('**极致的客制化，保留核心的任务待办看板**'))
   assert.ok(en.includes('**Ultimate customization, keeping the core task to-do board.**'))
   for (const readme of [zh, en]) {
-    assert.ok(readme.includes('https://img.shields.io/badge/DeepSeek%20Harness-plugin-7c3aed'))
-    assert.ok(readme.includes('https://img.shields.io/badge/License-MIT-22c55e'))
-    assert.ok(readme.includes('https://img.shields.io/github/stars/ArberChang/dsh-task-board?style=social'))
-    const badgeLines = readme.split('\n').filter(line => line.startsWith('![') && line.includes('img.shields.io/badge/DeepSeek%20Harness-plugin'))
-    assert.equal(badgeLines.length, 1, 'all badges must share one physical line')
-    assert.equal((badgeLines[0].match(/!\[/g) || []).length, 5)
-    assert.equal(badgeLines[0].includes('[!['), false, 'badges must be bare images so DSH inline image buttons do not turn into block-level linked images')
+    const badgeLine = readme.split('\n').find(line => line.includes('](assets/badges.svg)'))
+    assert.ok(badgeLine, 'README must use the single-row vector badge strip')
+    assert.equal(badgeLine.includes('img.shields.io'), false, 'separate remote badge images stack vertically in DSH')
+    assert.equal(readme.includes('img.shields.io'), false)
     for (const shot of ['board', 'gantt', 'archive']) {
       assert.ok(readme.includes(`(assets/screenshots/${shot}.png)`), `README must embed ${shot}.png`)
     }
+  }
+  const badges = readText('assets/badges.svg')
+  assert.ok(badges.startsWith('<svg '))
+  assert.ok(badges.includes('viewBox="0 0 582 20"'))
+  assert.ok(badges.includes('clip-b4'))
+  for (const label of ['DeepSeek Harness', 'plugin', 'License', 'MIT', 'DSH', '0.3.x | 0.4.x', 'PRs', 'welcome', 'Stars']) {
+    assert.ok(badges.includes(label), `badge strip missing label ${label}`)
   }
   for (const section of ['## Highlights', '## Installation', '## Compatibility', '## Usage', '## Data and security', '## Repository layout']) {
     assert.ok(en.includes(section), `English README missing ${section}`)

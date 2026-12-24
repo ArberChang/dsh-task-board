@@ -2,11 +2,17 @@
 
 All notable changes to this project are documented here. Versions follow [Semantic Versioning](https://semver.org/), and this project uses the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) structure.
 
+## [1.1.3] - 2026-12-24
+
+### Fixed
+
+- Replace the five separate README badge images with one self-contained vector strip, `assets/badges.svg`, so all badges always render on a single row in the DSH plugin detail pane instead of stacking as block-level images.
+
 ## [1.1.2] - 2026-12-24
 
 ### Fixed
 
-- Render the README badges as bare images instead of linked images, so DSH's inline image buttons keep all five badges on one row in the plugin detail pane; DSH still opens each badge in its image preview on click.
+- Render the README badges as bare images instead of linked images (superseded by the single vector strip in 1.1.3, because separate images still stack in DSH's detail view).
 
 ## [1.1.1] - 2026-12-24
 

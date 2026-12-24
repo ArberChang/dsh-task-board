@@ -6,7 +6,7 @@
 
 A local-first daily task manager plugin for DeepSeek Harness · Drag-and-drop Kanban · Gantt timeline · Permanent local archive
 
-![DeepSeek Harness plugin](https://img.shields.io/badge/DeepSeek%20Harness-plugin-7c3aed?style=flat) ![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=flat) ![DSH 0.3.x | 0.4.x](https://img.shields.io/badge/DSH-0.3.x%20%7C%200.4.x-2563eb?style=flat) ![PRs Welcome](https://img.shields.io/badge/PRs-welcome-22c55e?style=flat) ![GitHub stars](https://img.shields.io/github/stars/ArberChang/dsh-task-board?style=social)
+![DeepSeek Harness plugin, MIT License, DSH 0.3.x and 0.4.x, PRs welcome, GitHub stars](assets/badges.svg)
 
 [简体中文](README.md) | English
 
@@ -64,14 +64,14 @@ dsh plugin add dsh-task-board
 pnpm does not automatically select versions published within the last 24 hours. To try a fresh release immediately, name the exact version:
 
 ```sh
-dsh plugin add dsh-task-board@1.1.2
+dsh plugin add dsh-task-board@1.1.3
 ```
 
 ## Compatibility
 
 - `engines.dsh` in `package.json` is `>=0.3.0-0 <0.5.0-0`. DSH validates it with `semver.satisfies(runtimeVersion, range, { includePrerelease: true })`, so the range covers every `0.3.x` and `0.4.x` release, including prereleases, but excludes `0.5.0` and later.
 - The plugin uses only public Host and Client extension points: `ctx.webServer.register` (prefix route using default same-origin authentication), `ctx.effect`, `ctx.locale`, `ctx.slots.inject/register`, `sidebar.panellist`, `main`, and standard shared React modules. It does not depend on private internals, a duplicate React copy, or third-party runtime packages.
-- Version `1.1.0` was installed, live-reloaded, and verified in the running UI on `0.3.0-rc.5`; `1.1.1` restored the sidebar entry after the package rename, and `1.1.2` renders the README badges as plain images so they stay on one row in the DSH plugin detail pane. Both were verified after refresh on that instance. The earlier `1.0.0` ran on `0.3.0-rc.3` and `0.3.0-rc.4`. Every `0.4.x` version matches the engine range, but no 0.4 runtime is installed on this machine, so 0.4 has not been run locally; if a future 0.4 release changes an interface, only the public extension points listed here need adapting.
+- Version `1.1.0` was installed, live-reloaded, and verified in the running UI on `0.3.0-rc.5`; `1.1.1` restored the sidebar entry after the package rename, and `1.1.2` plus `1.1.3` keep the plugin-detail badges on one line, finally as a single vector strip in `assets/badges.svg`. All were verified after refresh on that instance. The earlier `1.0.0` ran on `0.3.0-rc.3` and `0.3.0-rc.4`. Every `0.4.x` version matches the engine range, but no 0.4 runtime is installed on this machine, so 0.4 has not been run locally; if a future 0.4 release changes an interface, only the public extension points listed here need adapting.
 - The Host save API supports rolling upgrades: an older browser that sends only a `board` or a legacy v1 board without `archive` does not wipe stored archives. Unsynchronized drafts from the old `dsh-task-board.cache.v2` cache are read and upgraded instead of being discarded.
 
 ## Usage
@@ -189,6 +189,7 @@ npm test
 | `locale/en.json`, `locale/zh.json` | English and Simplified Chinese marketplace titles and descriptions |
 | `icon.svg` | Original 36×36 three-column board icon |
 | `assets/screenshots/` | Product screenshots: board, Gantt, archive |
+| `assets/badges.svg` | Single-row vector strip of the five product badges, so the DSH plugin detail never wraps them |
 | `screenshots.json` | Marketplace screenshot declaration |
 | `LICENSE` | MIT license |
 | `publish/ArberChang__dsh-task-board.yml` | Catalog entry ready for awesome-dsh-plugin |

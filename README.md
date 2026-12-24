@@ -6,7 +6,7 @@
 
 DeepSeek Harness 本地日常任务管理插件 · 看板拖动 · 甘特图规划 · 永久本地归档
 
-![DeepSeek Harness plugin](https://img.shields.io/badge/DeepSeek%20Harness-plugin-7c3aed?style=flat) ![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=flat) ![DSH 0.3.x | 0.4.x](https://img.shields.io/badge/DSH-0.3.x%20%7C%200.4.x-2563eb?style=flat) ![PRs Welcome](https://img.shields.io/badge/PRs-welcome-22c55e?style=flat) ![GitHub stars](https://img.shields.io/github/stars/ArberChang/dsh-task-board?style=social)
+![DeepSeek Harness plugin, MIT License, DSH 0.3.x and 0.4.x, PRs welcome, GitHub stars](assets/badges.svg)
 
 简体中文 | [English](README.en.md)
 
@@ -64,14 +64,14 @@ dsh plugin add dsh-task-board
 刚发布 24 小时内的版本，pnpm 不会自动选用；此时请指定确切版本：
 
 ```sh
-dsh plugin add dsh-task-board@1.1.2
+dsh plugin add dsh-task-board@1.1.3
 ```
 
 ## 兼容范围
 
 - `package.json` 的 `engines.dsh` 为 `>=0.3.0-0 <0.5.0-0`。DSH 使用 `semver.satisfies(runtimeVersion, range, { includePrerelease: true })` 校验，因此该范围覆盖全部 `0.3.x` 与 `0.4.x`（含这些版本的预发布版本），不包含 `0.5.0` 及以上版本。
 - 本插件只使用公开的 Host / Client 扩展面：`ctx.webServer.register`（前缀路由，沿用默认的同源认证）、`ctx.effect`、`ctx.locale`、`ctx.slots.inject/register`、`sidebar.panellist`、`main` 以及标准 React 共享模块；不依赖内部私有模块或 React 包副本，也没有运行时第三方依赖。
-- `1.1.0` 在 `0.3.0-rc.5` 上完成了安装、热重载与界面验证；`1.1.1` 修复了改名后的侧栏入口，`1.1.2` 将徽章改为 DSH 插件详情中保持单行的纯图片展示，两者均已在同一实例上刷新验证。更早的 `1.0.0` 曾在 `0.3.0-rc.3`、`0.3.0-rc.4` 上运行。`0.4.x` 已纳入版本匹配范围，但本机未安装 0.4 运行时，未做 0.4 真机运行验证；若 0.4 后续出现接口变更，只需按新版文档适配这里的公共扩展点。
+- `1.1.0` 在 `0.3.0-rc.5` 上完成了安装、热重载与界面验证；`1.1.1` 修复了改名后的侧栏入口，`1.1.2` 与 `1.1.3` 解决插件详情徽章换行，最终以单张矢量横条 `assets/badges.svg` 稳定保持一行。以上均已在同一实例上刷新验证。更早的 `1.0.0` 曾在 `0.3.0-rc.3`、`0.3.0-rc.4` 上运行。`0.4.x` 已纳入版本匹配范围，但本机未安装 0.4 运行时，未做 0.4 真机运行验证；若 0.4 后续出现接口变更，只需按新版文档适配这里的公共扩展点。
 - Host 保存接口兼容滚动升级期间的旧浏览器：只提交 `board` 或旧版 v1 看板、不带 `archive` 字段时，Host 会保留已经存储的归档。旧版缓存 `dsh-task-board.cache.v2` 中尚未同步的草稿也会被读取并升级，不会直接丢弃。
 
 ## 使用说明
@@ -190,6 +190,7 @@ npm test
 | `locale/en.json`、`locale/zh.json` | 插件管理器展示的英文与简体中文标题、优化后的介绍 |
 | `icon.svg` | 原创 36×36 三列看板图标 |
 | `assets/screenshots/` | 三张产品截图：看板、甘特图、归档 |
+| `assets/badges.svg` | 五个产品徽章组成的单行矢量横条，确保在 DSH 插件详情中不换行 |
 | `screenshots.json` | 插件市场截图声明 |
 | `LICENSE` | MIT 许可证 |
 | `publish/ArberChang__dsh-task-board.yml` | 待提交到 awesome-dsh-plugin 的目录条目 |
