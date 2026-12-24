@@ -64,14 +64,14 @@ dsh plugin add dsh-task-board
 刚发布 24 小时内的版本，pnpm 不会自动选用；此时请指定确切版本：
 
 ```sh
-dsh plugin add dsh-task-board@1.1.0
+dsh plugin add dsh-task-board@1.1.1
 ```
 
 ## 兼容范围
 
 - `package.json` 的 `engines.dsh` 为 `>=0.3.0-0 <0.5.0-0`。DSH 使用 `semver.satisfies(runtimeVersion, range, { includePrerelease: true })` 校验，因此该范围覆盖全部 `0.3.x` 与 `0.4.x`（含这些版本的预发布版本），不包含 `0.5.0` 及以上版本。
 - 本插件只使用公开的 Host / Client 扩展面：`ctx.webServer.register`（前缀路由，沿用默认的同源认证）、`ctx.effect`、`ctx.locale`、`ctx.slots.inject/register`、`sidebar.panellist`、`main` 以及标准 React 共享模块；不依赖内部私有模块或 React 包副本，也没有运行时第三方依赖。
-- 本次 `1.1.0` 在 `0.3.0-rc.5` 上完成了安装、热重载与界面验证；其前身 `1.0.0` 已在 `0.3.0-rc.3`、`0.3.0-rc.4` 上运行。`0.4.x` 已纳入版本匹配范围，但本机未安装 0.4 运行时，未做 0.4 真机运行验证；若 0.4 后续出现接口变更，只需按新版文档适配这里的公共扩展点。
+- `1.1.0` 在 `0.3.0-rc.5` 上完成了安装、热重载与界面验证；`1.1.1` 是同一功能集上的侧栏入口修复与文档整理，已在同一实例上热重载验证。更早的 `1.0.0` 曾在 `0.3.0-rc.3`、`0.3.0-rc.4` 上运行。`0.4.x` 已纳入版本匹配范围，但本机未安装 0.4 运行时，未做 0.4 真机运行验证；若 0.4 后续出现接口变更，只需按新版文档适配这里的公共扩展点。
 - Host 保存接口兼容滚动升级期间的旧浏览器：只提交 `board` 或旧版 v1 看板、不带 `archive` 字段时，Host 会保留已经存储的归档。旧版缓存 `dsh-task-board.cache.v2` 中尚未同步的草稿也会被读取并升级，不会直接丢弃。
 
 ## 使用说明
@@ -182,6 +182,7 @@ npm test
 | --- | --- |
 | `package.json` | npm 包元数据、`engines.dsh`、`dsh.bundle`/`dsh.client` 声明、资源导出与发布白名单 |
 | `README.md`、`README.en.md` | 简体中文与英文完整说明，顶部带产品定位、徽章与语言切换 |
+| `CHANGELOG.md` | 按语义化版本记录每次发布的功能与修复 |
 | `cordis.patch.yml` | 插入 `dsh-task-board` Host 行 |
 | `index.js` | Host 入口：注册认证前缀路由 `/dsh-task-board/api`，读写 `{ board, archive }` |
 | `lib/board-store.js` | schema 1/2 校验与迁移、归档规范化、原子 JSON 持久化、归档上限 |

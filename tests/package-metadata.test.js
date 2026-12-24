@@ -12,6 +12,7 @@ test('package metadata is publish-ready and matches the repository and license',
   assert.equal(packageJson.name, 'dsh-task-board')
   assert.equal(packageJson.private, undefined, 'a publishable package must not be private')
   assert.match(packageJson.version, /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/)
+  assert.equal(packageJson.version, '1.1.1')
   assert.equal(packageJson.license, 'MIT')
   assert.equal(packageJson.author, 'ArberChang')
   assert.equal(packageJson.repository?.type, 'git')
@@ -32,7 +33,7 @@ test('package metadata is publish-ready and matches the repository and license',
   for (const exported of ['.', './client', './locale/*.json', './icon']) {
     assert.ok(packageJson.exports[exported], `missing export ${exported}`)
   }
-  for (const file of ['index.js', 'lib', 'client.js', 'cordis.patch.yml', 'locale/*.json', 'icon.svg', 'assets', 'screenshots.json', 'README*.md', 'LICENSE']) {
+  for (const file of ['index.js', 'lib', 'client.js', 'cordis.patch.yml', 'locale/*.json', 'icon.svg', 'assets', 'screenshots.json', 'README*.md', 'LICENSE', 'CHANGELOG.md']) {
     assert.ok(packageJson.files.includes(file), `files whitelist should include ${file}`)
   }
   for (const excluded of ['tests', 'publish', 'node_modules']) {
@@ -45,6 +46,11 @@ test('package metadata is publish-ready and matches the repository and license',
   assert.ok(license.includes('Permission is hereby granted'))
   assert.equal(existsSync(join(root, '.gitignore')), true)
   assert.match(readText('.gitignore'), /node_modules\/[\s\S]*\*\.tgz/)
+  const changelog = readText('CHANGELOG.md')
+  assert.ok(changelog.includes(`## [${packageJson.version}]`), 'CHANGELOG must contain the current package version')
+  assert.ok(changelog.includes('## [1.1.0]'), 'CHANGELOG must retain the previous release')
+  assert.ok(readText('README.md').includes(`dsh plugin add dsh-task-board@${packageJson.version}`))
+  assert.ok(readText('README.en.md').includes(`dsh plugin add dsh-task-board@${packageJson.version}`))
 })
 
 test('screenshots manifest and README reference existing, valid PNG product screenshots', () => {
