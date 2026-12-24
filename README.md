@@ -2,9 +2,9 @@
 
 # 任务看板 · Daily Task Board
 
-**DeepSeek Harness 本地日常任务管理插件**
+**极致的客制化，保留核心的任务待办看板**
 
-看板拖动 · 甘特图规划 · 永久本地归档 · 关键词检索
+DeepSeek Harness 本地日常任务管理插件 · 看板拖动 · 甘特图规划 · 永久本地归档
 
 [![DeepSeek Harness plugin](https://img.shields.io/badge/DeepSeek%20Harness-plugin-7c3aed?style=flat)](https://github.com/ArberChang/dsh-task-board)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=flat)](LICENSE)

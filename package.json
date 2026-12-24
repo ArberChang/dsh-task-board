@@ -1,7 +1,7 @@
 {
   "name": "dsh-task-board",
   "version": "1.1.0",
-  "description": "A local-first daily task board for DeepSeek Harness with drag-and-drop Kanban, a Gantt timeline, and a persistent archive with completion-time sorting and keyword search.",
+  "description": "Ultimate customization, keeping the core task to-do board. A local-first daily task board for DeepSeek Harness with drag-and-drop Kanban, a Gantt timeline, and a persistent archive with completion-time sorting and keyword search.",
   "license": "MIT",
   "author": "ArberChang",
   "homepage": "https://github.com/ArberChang/dsh-task-board#readme",

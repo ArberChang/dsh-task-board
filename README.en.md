@@ -2,9 +2,9 @@
 
 # Daily Task Board
 
-**A local-first daily task manager plugin for DeepSeek Harness**
+**Ultimate customization, keeping the core task to-do board.**
 
-Drag-and-drop Kanban · Gantt timeline · Permanent local archive · Keyword search
+A local-first daily task manager plugin for DeepSeek Harness · Drag-and-drop Kanban · Gantt timeline · Permanent local archive
 
 [![DeepSeek Harness plugin](https://img.shields.io/badge/DeepSeek%20Harness-plugin-7c3aed?style=flat)](https://github.com/ArberChang/dsh-task-board)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=flat)](LICENSE)

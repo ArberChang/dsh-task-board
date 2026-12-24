@@ -20,6 +20,7 @@ test('package metadata is publish-ready and matches the repository and license',
   assert.equal(packageJson.bugs?.url, 'https://github.com/ArberChang/dsh-task-board/issues')
   assert.equal(packageJson.publishConfig?.access, 'public')
   assert.ok(packageJson.description.length > 80 && packageJson.description.endsWith('.'))
+  assert.ok(packageJson.description.startsWith('Ultimate customization, keeping the core task to-do board.'))
   for (const keyword of ['dsh-plugin', 'deepseek-harness', 'kanban', 'gantt', 'archive']) {
     assert.ok(packageJson.keywords.includes(keyword), `missing keyword ${keyword}`)
   }
@@ -100,6 +101,8 @@ test('localized intros and the community catalog entry describe archive and Gant
   }
   assert.ok(en.description.includes('completion time'))
   assert.ok(en.description.includes('local DSH data directory'))
+  assert.ok(zh.description.startsWith('极致的客制化，保留核心的任务待办看板。'))
+  assert.ok(en.description.startsWith('Ultimate customization, keeping the core task to-do board.'))
 
   const entryPath = 'publish/ArberChang__dsh-task-board.yml'
   const entry = readText(entryPath)
@@ -107,6 +110,8 @@ test('localized intros and the community catalog entry describe archive and Gant
   assert.ok(entry.includes('name: ArberChang/dsh-task-board'))
   assert.ok(entry.includes('category: workflow'))
   assert.ok(entry.includes('  en: ') && entry.includes('  zh: '))
+  assert.ok(entry.includes('Ultimate customization, keeping the core task to-do board.'))
+  assert.ok(entry.includes('极致的客制化，保留核心的任务待办看板。'))
   assert.ok(!/^npm:/m.test(entry), 'npm mapping must be automatic, not hand-written')
   assert.ok(!/^\s*#/m.test(entry), 'catalog entries should not contain YAML comments')
   const enLine = entry.split('\n').find(line => line.trimStart().startsWith('en:'))
@@ -131,6 +136,8 @@ test('Chinese and English READMEs are complete, linked to each other, and share 
   assert.ok(en.includes('[简体中文](README.md) | English'))
   assert.equal(zh.includes('\uFFFD'), false)
   assert.equal(en.includes('\uFFFD'), false)
+  assert.ok(zh.includes('**极致的客制化，保留核心的任务待办看板**'))
+  assert.ok(en.includes('**Ultimate customization, keeping the core task to-do board.**'))
   for (const readme of [zh, en]) {
     assert.ok(readme.includes('https://img.shields.io/badge/DeepSeek%20Harness-plugin-7c3aed'))
     assert.ok(readme.includes('https://img.shields.io/badge/License-MIT-22c55e'))
