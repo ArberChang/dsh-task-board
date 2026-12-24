@@ -41,7 +41,7 @@
     "icon.svg",
     "assets",
     "screenshots.json",
-    "README.md",
+    "README*.md",
     "LICENSE"
   ],
   "engines": {

@@ -1,6 +1,22 @@
+<div align="center">
+
 # 任务看板 · Daily Task Board
 
-> 把日常任务想清楚、排明白、做完成。
+**DeepSeek Harness 本地日常任务管理插件**
+
+看板拖动 · 甘特图规划 · 永久本地归档 · 关键词检索
+
+[![DeepSeek Harness plugin](https://img.shields.io/badge/DeepSeek%20Harness-plugin-7c3aed?style=flat)](https://github.com/ArberChang/dsh-task-board)
+[![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=flat)](LICENSE)
+[![DSH 0.3.x | 0.4.x](https://img.shields.io/badge/DSH-0.3.x%20%7C%200.4.x-2563eb?style=flat)](#兼容范围)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-22c55e?style=flat)](https://github.com/ArberChang/dsh-task-board/pulls)
+[![GitHub stars](https://img.shields.io/github/stars/ArberChang/dsh-task-board?style=social)](https://github.com/ArberChang/dsh-task-board/stargazers)
+
+简体中文 | [English](README.en.md)
+
+</div>
+
+---
 
 任务看板是一款**本地优先**的 DeepSeek Harness 日常任务管理插件。它从 DSH 左侧栏打开，把工作拆进「待办 / 进行中 / 已完成」三列看板：拖动整张卡片即可排序或换列，设置优先级、开始日期与截止日期，随时查看完成进度与到期提醒；切换到甘特图，所有已排期任务会在一条时间线上展开，未排期任务单独收纳。完成的任务可以随时归档到本机永久归档，按完成时间排序、按多个关键词搜索，也能恢复到待办或永久删除。
 
@@ -159,7 +175,7 @@ cd dsh-task-board
 npm test
 ```
 
-- 当前共有 **37 个 Node 内置测试**，覆盖：存储 schema v2、schema 1 迁移、原子写入、修订冲突与并发、归档与跨区重复 ID 校验、旧客户端保存保留归档、损坏文件保护、Host HTTP 路由与认证默认值；客户端模型（日期、完成时间维护、归档、恢复、排序、多关键词搜索、过滤器、统计）、甘特图模型（区间、里程碑、未排期、跨年月段、宽度阈值）、缓存 v3/v2 兼容、恢复/重连决策、中英文 145 个字典键与占位符一致性、仅使用宿主主题变量的样式回归、按钮文字可见性回归、整卡拖动/按钮隔离/点击聚焦高亮的源码与样式契约回归；以及发布元数据、截图引用、社区目录条目和插件介绍一致性检查。
+- 当前共有 **38 个 Node 内置测试**，覆盖：存储 schema v2、schema 1 迁移、原子写入、修订冲突与并发、归档与跨区重复 ID 校验、旧客户端保存保留归档、损坏文件保护、Host HTTP 路由与认证默认值；客户端模型（日期、完成时间维护、归档、恢复、排序、多关键词搜索、过滤器、统计）、甘特图模型（区间、里程碑、未排期、跨年月段、宽度阈值）、缓存 v3/v2 兼容、恢复/重连决策、中英文 145 个字典键与占位符一致性、仅使用宿主主题变量的样式回归、按钮文字可见性回归、整卡拖动/按钮隔离/点击聚焦高亮的源码与样式契约回归；发布元数据、截图引用、社区目录条目和插件介绍一致性检查；以及中英文 README 完整性、语言互链与共享截图检查。
 - 已用运行中 DSH 的真实看板数据副本验证 schema 1 → 2 迁移：1 个待办任务完整保留，原文件未被改动。
 - 已在运行中的 `0.3.0-rc.5` 实例上用真实界面操作验证：打开看板、新建带优先级与起止日期的任务、切换甘特图查看时间条与未排期托盘、完成任务、单卡归档、归档入口计数、归档关键词匹配/无匹配空状态、恢复到待办、删除确认框与清理临时测试任务。测试后用户原有任务保持不变，归档计数恢复为 0。界面检查同时覆盖了归档为空时陈旧搜索词下的空状态展示修复。后续的整卡拖动与点击聚焦增强通过自动化契约检查并已应用插件；最终目视手感因当时 macOS 会话锁定未补测。
 - `0.4.x` 尚未在本机运行验证，仅完成了引擎范围匹配校验与公共 API 兼容性检查；详见「兼容范围」。
@@ -169,6 +185,7 @@ npm test
 | 文件 | 作用 |
 | --- | --- |
 | `package.json` | npm 包元数据、`engines.dsh`、`dsh.bundle`/`dsh.client` 声明、资源导出与发布白名单 |
+| `README.md`、`README.en.md` | 简体中文与英文完整说明，顶部带产品定位、徽章与语言切换 |
 | `cordis.patch.yml` | 插入 `dsh-task-board` Host 行 |
 | `index.js` | Host 入口：注册认证前缀路由 `/dsh-task-board/api`，读写 `{ board, archive }` |
 | `lib/board-store.js` | schema 1/2 校验与迁移、归档规范化、原子 JSON 持久化、归档上限 |

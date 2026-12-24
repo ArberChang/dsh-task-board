@@ -31,7 +31,7 @@ test('package metadata is publish-ready and matches the repository and license',
   for (const exported of ['.', './client', './locale/*.json', './icon']) {
     assert.ok(packageJson.exports[exported], `missing export ${exported}`)
   }
-  for (const file of ['index.js', 'lib', 'client.js', 'cordis.patch.yml', 'locale/*.json', 'icon.svg', 'assets', 'screenshots.json', 'README.md', 'LICENSE']) {
+  for (const file of ['index.js', 'lib', 'client.js', 'cordis.patch.yml', 'locale/*.json', 'icon.svg', 'assets', 'screenshots.json', 'README*.md', 'LICENSE']) {
     assert.ok(packageJson.files.includes(file), `files whitelist should include ${file}`)
   }
   for (const excluded of ['tests', 'publish', 'node_modules']) {
@@ -118,4 +118,31 @@ test('localized intros and the community catalog entry describe archive and Gant
   assert.ok(readme.includes('https://github.com/ArberChang/dsh-task-board'))
   assert.ok(readme.includes('npm publish --registry=https://registry.npmjs.org/'))
   assert.ok(readme.includes('data/plugins/ArberChang__dsh-task-board.yml'))
+})
+
+test('Chinese and English READMEs are complete, linked to each other, and share the screenshot set', () => {
+  const zh = readText('README.md')
+  const en = readText('README.en.md')
+  assert.equal((zh.match(/^# /gm) || []).length, 1, 'Chinese README needs exactly one H1')
+  assert.equal((en.match(/^# /gm) || []).length, 1, 'English README needs exactly one H1')
+  assert.ok(zh.includes('# 任务看板 · Daily Task Board'))
+  assert.ok(en.includes('# Daily Task Board'))
+  assert.ok(zh.includes('简体中文 | [English](README.en.md)'))
+  assert.ok(en.includes('[简体中文](README.md) | English'))
+  assert.equal(zh.includes('\uFFFD'), false)
+  assert.equal(en.includes('\uFFFD'), false)
+  for (const readme of [zh, en]) {
+    assert.ok(readme.includes('https://img.shields.io/badge/DeepSeek%20Harness-plugin-7c3aed'))
+    assert.ok(readme.includes('https://img.shields.io/badge/License-MIT-22c55e'))
+    assert.ok(readme.includes('https://img.shields.io/github/stars/ArberChang/dsh-task-board?style=social'))
+    for (const shot of ['board', 'gantt', 'archive']) {
+      assert.ok(readme.includes(`(assets/screenshots/${shot}.png)`), `README must embed ${shot}.png`)
+    }
+  }
+  for (const section of ['## Highlights', '## Installation', '## Compatibility', '## Usage', '## Data and security', '## Repository layout']) {
+    assert.ok(en.includes(section), `English README missing ${section}`)
+  }
+  for (const term of ['whole-card dragging', 'Gantt timeline', 'completion time', 'keyword search', 'Alt', 'MIT']) {
+    assert.ok(en.includes(term), `English README should mention ${term}`)
+  }
 })
