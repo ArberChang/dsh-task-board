@@ -2,12 +2,18 @@
 
 All notable changes to this project are documented here. Versions follow [Semantic Versioning](https://semver.org/), and this project uses the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) structure.
 
+## [1.1.2] - 2026-12-24
+
+### Fixed
+
+- Render the README badges as bare images instead of linked images, so DSH's inline image buttons keep all five badges on one row in the plugin detail pane; DSH still opens each badge in its image preview on click.
+
 ## [1.1.1] - 2026-12-24
 
 ### Fixed
 
 - Match the browser client module id to the public package name `dsh-task-board`, restoring the left-sidebar entry after the package rename.
-- Keep all README badges on one physical line so DSH renders them in a single row in the plugin detail pane.
+- Keep all README badges on one physical line (superseded by the bare-image fix in 1.1.2 for DSH's linked-image layout).
 
 ### Changed
 

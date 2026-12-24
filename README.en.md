@@ -6,7 +6,7 @@
 
 A local-first daily task manager plugin for DeepSeek Harness · Drag-and-drop Kanban · Gantt timeline · Permanent local archive
 
-[![DeepSeek Harness plugin](https://img.shields.io/badge/DeepSeek%20Harness-plugin-7c3aed?style=flat)](https://github.com/ArberChang/dsh-task-board) [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=flat)](LICENSE) [![DSH 0.3.x | 0.4.x](https://img.shields.io/badge/DSH-0.3.x%20%7C%200.4.x-2563eb?style=flat)](#compatibility) [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-22c55e?style=flat)](https://github.com/ArberChang/dsh-task-board/pulls) [![GitHub stars](https://img.shields.io/github/stars/ArberChang/dsh-task-board?style=social)](https://github.com/ArberChang/dsh-task-board/stargazers)
+![DeepSeek Harness plugin](https://img.shields.io/badge/DeepSeek%20Harness-plugin-7c3aed?style=flat) ![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=flat) ![DSH 0.3.x | 0.4.x](https://img.shields.io/badge/DSH-0.3.x%20%7C%200.4.x-2563eb?style=flat) ![PRs Welcome](https://img.shields.io/badge/PRs-welcome-22c55e?style=flat) ![GitHub stars](https://img.shields.io/github/stars/ArberChang/dsh-task-board?style=social)
 
 [简体中文](README.md) | English
 
@@ -64,14 +64,14 @@ dsh plugin add dsh-task-board
 pnpm does not automatically select versions published within the last 24 hours. To try a fresh release immediately, name the exact version:
 
 ```sh
-dsh plugin add dsh-task-board@1.1.1
+dsh plugin add dsh-task-board@1.1.2
 ```
 
 ## Compatibility
 
 - `engines.dsh` in `package.json` is `>=0.3.0-0 <0.5.0-0`. DSH validates it with `semver.satisfies(runtimeVersion, range, { includePrerelease: true })`, so the range covers every `0.3.x` and `0.4.x` release, including prereleases, but excludes `0.5.0` and later.
 - The plugin uses only public Host and Client extension points: `ctx.webServer.register` (prefix route using default same-origin authentication), `ctx.effect`, `ctx.locale`, `ctx.slots.inject/register`, `sidebar.panellist`, `main`, and standard shared React modules. It does not depend on private internals, a duplicate React copy, or third-party runtime packages.
-- Version `1.1.0` was installed, live-reloaded, and verified in the running UI on `0.3.0-rc.5`; `1.1.1` contains the sidebar-entry fix and documentation polish on the same feature set and was hot-reloaded on that instance. The earlier `1.0.0` ran on `0.3.0-rc.3` and `0.3.0-rc.4`. Every `0.4.x` version matches the engine range, but no 0.4 runtime is installed on this machine, so 0.4 has not been run locally; if a future 0.4 release changes an interface, only the public extension points listed here need adapting.
+- Version `1.1.0` was installed, live-reloaded, and verified in the running UI on `0.3.0-rc.5`; `1.1.1` restored the sidebar entry after the package rename, and `1.1.2` renders the README badges as plain images so they stay on one row in the DSH plugin detail pane. Both were verified after refresh on that instance. The earlier `1.0.0` ran on `0.3.0-rc.3` and `0.3.0-rc.4`. Every `0.4.x` version matches the engine range, but no 0.4 runtime is installed on this machine, so 0.4 has not been run locally; if a future 0.4 release changes an interface, only the public extension points listed here need adapting.
 - The Host save API supports rolling upgrades: an older browser that sends only a `board` or a legacy v1 board without `archive` does not wipe stored archives. Unsynchronized drafts from the old `dsh-task-board.cache.v2` cache are read and upgraded instead of being discarded.
 
 ## Usage
