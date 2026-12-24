@@ -5,6 +5,7 @@ import vm from 'node:vm'
 import { BOARD_LIMITS, emptyBoard, normalizeDocumentState } from '../lib/board-store.js'
 
 const source = readFileSync(new URL('../client.js', import.meta.url), 'utf8')
+const packageName = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).name
 const exposed = [
   'DICTIONARY', 'COLUMN_META', 'LIMITS', 'VIEW_IDS', 'emptyBoard', 'sanitizeBoard', 'sanitizeArchive', 'sanitizeState',
   'createTask', 'updateTask', 'moveTask', 'toggleTaskCompletion', 'removeTask', 'archiveTasks', 'restoreArchived',
@@ -28,7 +29,8 @@ try {
   if (previousWindow === undefined) delete globalThis.window
   else globalThis.window = previousWindow
 }
-assert.equal(captured.id, '@local/dsh-task-board')
+assert.equal(packageName, 'dsh-task-board')
+assert.equal(captured.id, packageName, 'the client module id must match the package name used by the DSH client graph')
 const reactStub = { createElement: () => ({}), useState() {}, useEffect() {}, useMemo() {}, useRef() {} }
 const client = captured.factory(name => {
   if (name === 'react') return reactStub
