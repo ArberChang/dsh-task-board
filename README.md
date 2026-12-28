@@ -6,7 +6,7 @@
 
 DeepSeek Harness 本地日常任务管理插件 · 看板拖动 · 甘特图规划 · 永久本地归档
 
-![DeepSeek Harness plugin, MIT License, DSH 0.3.x and 0.4.x, PRs welcome, GitHub stars](assets/badges.svg)
+![DeepSeek Harness plugin, MIT License, DSH 0.1.7-rc.2 and later, PRs welcome, GitHub stars](assets/badges.svg)
 
 简体中文 | [English](README.en.md)
 
@@ -64,14 +64,16 @@ dsh plugin add dsh-task-board
 刚发布 24 小时内的版本，pnpm 不会自动选用；此时请指定确切版本：
 
 ```sh
-dsh plugin add dsh-task-board@1.1.3
+dsh plugin add dsh-task-board@1.2.0
 ```
 
 ## 兼容范围
 
-- `package.json` 的 `engines.dsh` 为 `>=0.3.0-0 <0.5.0-0`。DSH 使用 `semver.satisfies(runtimeVersion, range, { includePrerelease: true })` 校验，因此该范围覆盖全部 `0.3.x` 与 `0.4.x`（含这些版本的预发布版本），不包含 `0.5.0` 及以上版本。
-- 本插件只使用公开的 Host / Client 扩展面：`ctx.webServer.register`（前缀路由，沿用默认的同源认证）、`ctx.effect`、`ctx.locale`、`ctx.slots.inject/register`、`sidebar.panellist`、`main` 以及标准 React 共享模块；不依赖内部私有模块或 React 包副本，也没有运行时第三方依赖。
-- `1.1.0` 在 `0.3.0-rc.5` 上完成了安装、热重载与界面验证；`1.1.1` 修复了改名后的侧栏入口，`1.1.2` 与 `1.1.3` 解决插件详情徽章换行，最终以单张矢量横条 `assets/badges.svg` 稳定保持一行。以上均已在同一实例上刷新验证。更早的 `1.0.0` 曾在 `0.3.0-rc.3`、`0.3.0-rc.4` 上运行。`0.4.x` 已纳入版本匹配范围，但本机未安装 0.4 运行时，未做 0.4 真机运行验证；若 0.4 后续出现接口变更，只需按新版文档适配这里的公共扩展点。
+- `package.json` 的 `engines.dsh` 为 `>=0.1.7-rc.2`，不设上限。DSH 使用 `semver.satisfies(runtimeVersion, range, { includePrerelease: true })` 校验，因此覆盖 `0.1.7-rc.2` 及其后的所有正式版和预发布版，包括 `0.2.x`、`0.3.x`、`0.4.x`（含当前 `0.4.0-rc.1`）以及未来的 `0.5+`、`1.0+`；早于 `0.1.7-rc.2` 的版本不在声明范围内。
+- 本插件只使用跨版本稳定的公开 Host / Client 扩展面：`ctx.webServer.register`（`prefix` 路由）、`ctx.effect`、`ctx.locale`、`ctx.slots.inject/register`、`sidebar.panellist`、`main` 以及标准 React 共享模块；不依赖内部私有模块或 React 包副本，也没有运行时第三方依赖。React 18 与 React 19 都只使用 `createElement` 和基础 Hooks。
+- 认证按 DSH 版本自动兼容：`0.2.3+` 由 WebServer 的默认 `required` 路由认证处理；`0.1.7-rc.2` 至 `0.2.2` 没有 WebServer 默认认证，插件在路由入口先调用旧版 `ctx.connection.requestRejection({ headers })`，被拒绝时不读取看板、不写入数据。
+- `1.2.0` 已在运行中的 `0.4.0-rc.1` 上实际加载并核对侧栏入口与插件详情；`1.1.0` 在 `0.3.0-rc.5` 上完成安装、热重载与界面验证，更早的 `1.0.0` 曾在 `0.3.0-rc.3`、`0.3.0-rc.4` 上运行。`1.1.1` 修复改名后的侧栏入口，`1.1.2` 与 `1.1.3` 最终以单张矢量横条 `assets/badges.svg` 解决徽章换行。
+- 历史旧版本兼容性已对 `0.1.7-rc.2`、`0.2.0-rc.2`、`0.2.2-rc.5`、`0.2.3-alpha.2` 的发布包类型与源码逐项核对：`dsh.client`/`inject`、`sidebar.panellist`、`main`、`ctx.locale.register/bind/getSnapshot`、`ctx.slots.inject/register` 及所用 16 个主题变量均存在且契约一致。`0.1.7`–`0.2.x` 属于静态接口核对与兼容层测试，未逐版本完成完整界面实机回归；`0.4.0-rc.1` 之后的未来版本也需在 DSH 真正改动上述公共接口时再验证适配。
 - Host 保存接口兼容滚动升级期间的旧浏览器：只提交 `board` 或旧版 v1 看板、不带 `archive` 字段时，Host 会保留已经存储的归档。旧版缓存 `dsh-task-board.cache.v2` 中尚未同步的草稿也会被读取并升级，不会直接丢弃。
 
 ## 使用说明
@@ -171,10 +173,10 @@ cd dsh-task-board
 npm test
 ```
 
-- 当前共有 **38 个 Node 内置测试**，覆盖：存储 schema v2、schema 1 迁移、原子写入、修订冲突与并发、归档与跨区重复 ID 校验、旧客户端保存保留归档、损坏文件保护、Host HTTP 路由与认证默认值；客户端模型（日期、完成时间维护、归档、恢复、排序、多关键词搜索、过滤器、统计）、甘特图模型（区间、里程碑、未排期、跨年月段、宽度阈值）、缓存 v3/v2 兼容、恢复/重连决策、中英文 145 个字典键与占位符一致性、仅使用宿主主题变量的样式回归、按钮文字可见性回归、整卡拖动/按钮隔离/点击聚焦高亮的源码与样式契约回归；发布元数据、截图引用、社区目录条目和插件介绍一致性检查；以及中英文 README 完整性、语言互链与共享截图检查。
+- 当前共有 **39 个 Node 内置测试**，覆盖：存储 schema v2、schema 1 迁移、原子写入、修订冲突与并发、归档与跨区重复 ID 校验、旧客户端保存保留归档、损坏文件保护、Host HTTP 路由与新版认证默认值、旧版 `connection.requestRejection` 准入守卫；客户端模型（日期、完成时间维护、归档、恢复、排序、多关键词搜索、过滤器、统计）、甘特图模型（区间、里程碑、未排期、跨年月段、宽度阈值）、缓存 v3/v2 兼容、恢复/重连决策、中英文 145 个字典键与占位符一致性、仅使用宿主主题变量的样式回归、按钮文字可见性回归、整卡拖动/按钮隔离/点击聚焦高亮的源码与样式契约回归；发布元数据、无上限的版本范围、截图引用、社区目录条目和插件介绍一致性检查；以及中英文 README 完整性、语言互链与共享截图检查。
 - 已用运行中 DSH 的真实看板数据副本验证 schema 1 → 2 迁移：1 个待办任务完整保留，原文件未被改动。
 - 已在运行中的 `0.3.0-rc.5` 实例上用真实界面操作验证：打开看板、新建带优先级与起止日期的任务、切换甘特图查看时间条与未排期托盘、完成任务、单卡归档、归档入口计数、归档关键词匹配/无匹配空状态、恢复到待办、删除确认框与清理临时测试任务。测试后用户原有任务保持不变，归档计数恢复为 0。界面检查同时覆盖了归档为空时陈旧搜索词下的空状态展示修复。后续的整卡拖动与点击聚焦增强通过自动化契约检查并已应用插件；最终目视手感因当时 macOS 会话锁定未补测。
-- `0.4.x` 尚未在本机运行验证，仅完成了引擎范围匹配校验与公共 API 兼容性检查；详见「兼容范围」。
+- 已在运行中的 `0.4.0-rc.1` 上验证插件在客户端槽位中加载、侧栏入口存在与插件详情可读；`0.1.7-rc.2` 至 `0.2.x` 的旧版兼容性为包接口核对结果，未逐版本完成完整界面实机回归；详见「兼容范围」。
 
 ## 文件结构
 
@@ -197,5 +199,5 @@ npm test
 | `.gitignore` | 忽略依赖、打包产物、系统文件与覆盖率目录 |
 | `tests/board-store.test.js` | 存储、迁移、旧接口兼容、归档与冲突测试 |
 | `tests/client-model.test.js` | 客户端模型、归档查询排序、甘特图模型、缓存与恢复、字典/样式/注册测试 |
-| `tests/host-api.test.js` | HTTP 路由、校验、归档持久化、冲突与滚动升级测试 |
+| `tests/host-api.test.js` | HTTP 路由、校验、归档持久化、冲突、旧版认证守卫与滚动升级测试 |
 | `tests/package-metadata.test.js` | 发布元数据、许可证、截图、介绍与社区条目一致性检查 |

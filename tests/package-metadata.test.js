@@ -12,7 +12,7 @@ test('package metadata is publish-ready and matches the repository and license',
   assert.equal(packageJson.name, 'dsh-task-board')
   assert.equal(packageJson.private, undefined, 'a publishable package must not be private')
   assert.match(packageJson.version, /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/)
-  assert.equal(packageJson.version, '1.1.3')
+  assert.equal(packageJson.version, '1.2.0')
   assert.equal(packageJson.license, 'MIT')
   assert.equal(packageJson.author, 'ArberChang')
   assert.equal(packageJson.repository?.type, 'git')
@@ -25,7 +25,8 @@ test('package metadata is publish-ready and matches the repository and license',
   for (const keyword of ['dsh-plugin', 'deepseek-harness', 'kanban', 'gantt', 'archive']) {
     assert.ok(packageJson.keywords.includes(keyword), `missing keyword ${keyword}`)
   }
-  assert.equal(packageJson.engines.dsh, '>=0.3.0-0 <0.5.0-0')
+  assert.equal(packageJson.engines.dsh, '>=0.1.7-rc.2')
+  assert.equal(packageJson.engines.dsh.includes('<'), false, 'no upper bound: future DSH releases stay in range')
   assert.equal(packageJson.dependencies, undefined, 'the plugin has no third-party runtime dependencies')
   assert.equal(packageJson.dsh.bundle.patch, './cordis.patch.yml')
   assert.equal(packageJson.dsh.client.platform, 'web')
@@ -48,7 +49,8 @@ test('package metadata is publish-ready and matches the repository and license',
   assert.match(readText('.gitignore'), /node_modules\/[\s\S]*\*\.tgz/)
   const changelog = readText('CHANGELOG.md')
   assert.ok(changelog.includes(`## [${packageJson.version}]`), 'CHANGELOG must contain the current package version')
-  assert.ok(changelog.includes('## [1.1.2]'), 'CHANGELOG must retain the previous release')
+  assert.ok(changelog.includes('## [1.1.3]'), 'CHANGELOG must retain the previous release')
+  assert.ok(changelog.includes('## [1.1.2]'), 'CHANGELOG must retain the badge-layout release')
   assert.ok(changelog.includes('## [1.1.1]'), 'CHANGELOG must retain the sidebar-fix release')
   assert.ok(changelog.includes('## [1.1.0]'), 'CHANGELOG must retain the initial 1.1 line')
   assert.ok(readText('README.md').includes(`dsh plugin add dsh-task-board@${packageJson.version}`))
@@ -157,9 +159,9 @@ test('Chinese and English READMEs are complete, linked to each other, and share 
   }
   const badges = readText('assets/badges.svg')
   assert.ok(badges.startsWith('<svg '))
-  assert.ok(badges.includes('viewBox="0 0 582 20"'))
+  assert.ok(badges.includes('viewBox="0 0 552 20"'))
   assert.ok(badges.includes('clip-b4'))
-  for (const label of ['DeepSeek Harness', 'plugin', 'License', 'MIT', 'DSH', '0.3.x | 0.4.x', 'PRs', 'welcome', 'Stars']) {
+  for (const label of ['DeepSeek Harness', 'plugin', 'License', 'MIT', 'DSH', '0.1.7+', 'PRs', 'welcome', 'Stars']) {
     assert.ok(badges.includes(label), `badge strip missing label ${label}`)
   }
   for (const section of ['## Highlights', '## Installation', '## Compatibility', '## Usage', '## Data and security', '## Repository layout']) {

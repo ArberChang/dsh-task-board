@@ -6,7 +6,7 @@
 
 A local-first daily task manager plugin for DeepSeek Harness · Drag-and-drop Kanban · Gantt timeline · Permanent local archive
 
-![DeepSeek Harness plugin, MIT License, DSH 0.3.x and 0.4.x, PRs welcome, GitHub stars](assets/badges.svg)
+![DeepSeek Harness plugin, MIT License, DSH 0.1.7-rc.2 and later, PRs welcome, GitHub stars](assets/badges.svg)
 
 [简体中文](README.md) | English
 
@@ -64,14 +64,16 @@ dsh plugin add dsh-task-board
 pnpm does not automatically select versions published within the last 24 hours. To try a fresh release immediately, name the exact version:
 
 ```sh
-dsh plugin add dsh-task-board@1.1.3
+dsh plugin add dsh-task-board@1.2.0
 ```
 
 ## Compatibility
 
-- `engines.dsh` in `package.json` is `>=0.3.0-0 <0.5.0-0`. DSH validates it with `semver.satisfies(runtimeVersion, range, { includePrerelease: true })`, so the range covers every `0.3.x` and `0.4.x` release, including prereleases, but excludes `0.5.0` and later.
-- The plugin uses only public Host and Client extension points: `ctx.webServer.register` (prefix route using default same-origin authentication), `ctx.effect`, `ctx.locale`, `ctx.slots.inject/register`, `sidebar.panellist`, `main`, and standard shared React modules. It does not depend on private internals, a duplicate React copy, or third-party runtime packages.
-- Version `1.1.0` was installed, live-reloaded, and verified in the running UI on `0.3.0-rc.5`; `1.1.1` restored the sidebar entry after the package rename, and `1.1.2` plus `1.1.3` keep the plugin-detail badges on one line, finally as a single vector strip in `assets/badges.svg`. All were verified after refresh on that instance. The earlier `1.0.0` ran on `0.3.0-rc.3` and `0.3.0-rc.4`. Every `0.4.x` version matches the engine range, but no 0.4 runtime is installed on this machine, so 0.4 has not been run locally; if a future 0.4 release changes an interface, only the public extension points listed here need adapting.
+- `engines.dsh` in `package.json` is `>=0.1.7-rc.2`, with no upper bound. DSH validates it with `semver.satisfies(runtimeVersion, range, { includePrerelease: true })`, so the range covers `0.1.7-rc.2` and every later stable or prerelease version, including `0.2.x`, `0.3.x`, `0.4.x` (including the current `0.4.0-rc.1`), and future `0.5+` and `1.0+` releases. Versions earlier than `0.1.7-rc.2` are outside the declared range.
+- The plugin uses only stable public Host and Client extension points across releases: `ctx.webServer.register` (`prefix` routes), `ctx.effect`, `ctx.locale`, `ctx.slots.inject/register`, `sidebar.panellist`, `main`, and standard shared React modules. It does not depend on private internals, a duplicate React copy, or third-party runtime packages. On both React 18 and React 19 it uses only `createElement` and basic Hooks.
+- Authentication adapts to the DSH release: on `0.2.3+`, WebServer's default `required` route authentication handles the request; on `0.1.7-rc.2` through `0.2.2`, which predate that default, the plugin first calls the legacy `ctx.connection.requestRejection({ headers })`. A rejected request never reads or writes board data.
+- Version `1.2.0` was loaded in the running `0.4.0-rc.1` instance to check the sidebar entry and plugin detail; `1.1.0` completed installation, live reload, and UI verification on `0.3.0-rc.5`, and the earlier `1.0.0` ran on `0.3.0-rc.3` and `0.3.0-rc.4`. `1.1.1` restored the sidebar entry after the package rename, while `1.1.2` and `1.1.3` settled the plugin-detail badges on one line as the single vector strip in `assets/badges.svg`.
+- Historical compatibility was checked item by item against the published package types and sources of `0.1.7-rc.2`, `0.2.0-rc.2`, `0.2.2-rc.5`, and `0.2.3-alpha.2`: `dsh.client`/`inject`, `sidebar.panellist`, `main`, `ctx.locale.register/bind/getSnapshot`, `ctx.slots.inject/register`, and all 16 theme variables used by the plugin are present with matching contracts. The `0.1.7`–`0.2.x` range is covered by static API review and the compatibility-layer tests, not by a full per-version UI regression; future versions after `0.4.0-rc.1` will likewise need re-verification if DSH actually changes one of those public contracts.
 - The Host save API supports rolling upgrades: an older browser that sends only a `board` or a legacy v1 board without `archive` does not wipe stored archives. Unsynchronized drafts from the old `dsh-task-board.cache.v2` cache are read and upgraded instead of being discarded.
 
 ## Usage
@@ -170,10 +172,10 @@ cd dsh-task-board
 npm test
 ```
 
-- **38 built-in Node tests** cover storage schema v2, schema 1 migration, atomic writes, revision conflicts and concurrency, archive validation and cross-area unique IDs, archive preservation for older clients, corrupt-file protection, and Host HTTP routing/authentication defaults; client models (dates, completion time, archive, restore, sorting, multi-keyword search, filters, stats), Gantt model (range, milestones, unscheduled tasks, month spans across years, width thresholds), cache v3/v2 compatibility, recovery/reconnect decisions, 145 dictionary keys and placeholder parity in both languages, theme-token-only styling, visible button labels, whole-card dragging with button isolation and click-focus highlighting; publish metadata, screenshots, community entry, and localized intro consistency; plus Chinese/English README completeness, cross-links, and shared screenshot checks.
+- **39 built-in Node tests** cover storage schema v2, schema 1 migration, atomic writes, revision conflicts and concurrency, archive validation and cross-area unique IDs, archive preservation for older clients, corrupt-file protection, Host HTTP routing/new authentication defaults, and the legacy `connection.requestRejection` admission guard; client models (dates, completion time, archive, restore, sorting, multi-keyword search, filters, stats), Gantt model (range, milestones, unscheduled tasks, month spans across years, width thresholds), cache v3/v2 compatibility, recovery/reconnect decisions, 145 dictionary keys and placeholder parity in both languages, theme-token-only styling, visible button labels, whole-card dragging with button isolation and click-focus highlighting; publish metadata, the open-ended version range, screenshots, community entry, and localized intro consistency; plus Chinese/English README completeness, cross-links, and shared screenshot checks.
 - Schema 1 → 2 migration was verified on a copy of live DSH task data: the one To do task was preserved and the source file stayed untouched.
 - On the running `0.3.0-rc.5` instance, real UI operations verified opening the board, creating a task with priority and start/due dates, switching to Gantt to inspect bars and the unscheduled tray, completing a task, single-card archiving, archive counts, matching and empty archive searches, restoring to To do, the delete confirmation, and cleanup of temporary test tasks. The user's original task stayed intact and archive count returned to zero. The empty-state copy for a stale search after the archive became empty was also fixed from this check. Later whole-card dragging and click-focus improvements passed automated contract checks and were applied; a final visual/hand-feel check was not possible because the macOS session was locked at that time.
-- `0.4.x` has not been run on this machine; only engine range matching and public API compatibility were checked. See Compatibility.
+- The running `0.4.0-rc.1` instance confirmed plugin loading in client slots, the sidebar entry, and readable plugin detail. The `0.1.7-rc.2` through `0.2.x` compatibility is based on published package-interface review rather than full per-version UI regression; see Compatibility.
 
 ## Repository layout
 
@@ -196,5 +198,5 @@ npm test
 | `.gitignore` | Ignores dependencies, pack artifacts, OS files, and coverage |
 | `tests/board-store.test.js` | Storage, migration, legacy API compatibility, archive and conflict tests |
 | `tests/client-model.test.js` | Client models, archive search/sort, Gantt model, cache/recovery, dictionary/style/registration tests |
-| `tests/host-api.test.js` | HTTP route, validation, archive persistence, conflicts, and rolling-upgrade tests |
+| `tests/host-api.test.js` | HTTP route, validation, archive persistence, conflicts, legacy auth guard, and rolling-upgrade tests |
 | `tests/package-metadata.test.js` | Publish metadata, license, screenshots, localized intro, and catalog entry checks |

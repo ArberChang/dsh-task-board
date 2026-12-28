@@ -36,11 +36,12 @@ function makeResponse() {
 }
 
 test('Host apply registers one authenticated prefix route with a disposer', () => {
-  assert.deepEqual(Array.from(inject), ['webServer'])
+  assert.deepEqual(Array.from(inject), ['webServer', 'connection'])
   let registered = null
   let disposeCalls = 0
   const ctx = {
     webServer: { register(route) { registered = route; return () => { disposeCalls += 1 } } },
+    connection: {},
     effect(setup) { return setup() },
   }
   apply(ctx)
@@ -49,6 +50,54 @@ test('Host apply registers one authenticated prefix route with a disposer', () =
   assert.equal(registered.auth, undefined, 'WebServer defaults the route to required authentication')
   assert.equal(typeof registered.handler, 'function')
   assert.equal(disposeCalls, 0)
+})
+
+test('legacy Connection.requestRejection guards the route before dispatch on older DSH runtimes', async (t) => {
+  const home = await mkdtemp(join(tmpdir(), 'dsh-task-board-legacy-auth-'))
+  const previousHome = process.env.DSH_HOME
+  process.env.DSH_HOME = home
+  t.after(async () => {
+    if (previousHome === undefined) delete process.env.DSH_HOME
+    else process.env.DSH_HOME = previousHome
+    await rm(home, { recursive: true, force: true })
+  })
+
+  let route = null
+  let guardCalls = 0
+  const ctx = {
+    webServer: { register(value) { route = value; return () => {} } },
+    connection: {
+      requestRejection(request) {
+        guardCalls += 1
+        assert.equal(typeof request.headers, 'object')
+        return request.headers.authorization === 'Bearer legacy-ok' ? undefined : 401
+      },
+    },
+    effect(setup) { return setup() },
+  }
+  apply(ctx)
+  t.after(() => { route = null })
+
+  async function call(method, headers = {}) {
+    const res = makeResponse()
+    await route.handler(makeRequest(method, `${API}/board`, undefined, headers), res)
+    return res
+  }
+
+  const denied = await call('GET')
+  assert.equal(denied.status, 401)
+  assert.equal(denied.headers['cache-control'], 'no-store')
+  assert.equal(denied.body, 'unauthorized')
+  assert.equal(guardCalls, 1)
+
+  const deniedWrite = await call('PUT')
+  assert.equal(deniedWrite.status, 401)
+  assert.equal(guardCalls, 2)
+
+  const allowed = await call('GET', { authorization: 'Bearer legacy-ok' })
+  assert.equal(allowed.status, 200)
+  assert.equal(JSON.parse(allowed.body).ok, true)
+  assert.equal(guardCalls, 3)
 })
 
 test('HTTP API persists board and archive, supports legacy saves, and reports conflicts', async (t) => {

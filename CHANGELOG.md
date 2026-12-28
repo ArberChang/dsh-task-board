@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented here. Versions follow [Semantic Versioning](https://semver.org/), and this project uses the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) structure.
 
+## [1.2.0] - 2026-12-28
+
+### Added
+
+- Support the current `0.4.0-rc.1` and every future DSH release by declaring `engines.dsh` as `>=0.1.7-rc.2` without an upper bound.
+- Extend compatibility back to historical DSH `0.1.7-rc.2`–`0.2.2` runtimes with a legacy entry guard using `ctx.connection.requestRejection({ headers })`, while newer releases continue to use WebServer's default `required` route authentication.
+- Add a regression test for the legacy admission guard and update compatibility metadata, README documentation, and the badge strip to `DSH 0.1.7+`.
+
+### Changed
+
+- Verified the plugin in the running `0.4.0-rc.1` instance and audited the public `dsh.client`, slots, locale, WebServer, and theme contracts against published historical packages.
+
 ## [1.1.3] - 2026-12-24
 
 ### Fixed

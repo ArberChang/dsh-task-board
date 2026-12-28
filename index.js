@@ -7,7 +7,7 @@ import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { BoardStoreError, BoardValidationError, createBoardStore } from './lib/board-store.js'
 
-export const inject = ['webServer']
+export const inject = ['webServer', 'connection']
 
 const API_ROUTE = '/dsh-task-board/api'
 // Large enough for the active board plus a large local archive, including JSON
@@ -155,12 +155,29 @@ async function handleRequest(req, res, store) {
 export function apply(ctx) {
   const home = process.env.DSH_HOME || join(homedir(), '.dsh')
   const store = createBoardStore({ file: join(home, 'task-board', 'board.json') })
+  // DSH 0.2.3+ authenticates Web routes by default. Older runtimes (down to
+  // 0.1.7-rc.2) predate that default and expose Connection's trust check
+  // instead, so apply it here when present. Newer runtimes no longer have
+  // requestRejection; their WebServer has already admitted the request.
+  const legacyRequestRejection = (req) => {
+    if (typeof ctx.connection?.requestRejection !== 'function') return undefined
+    return ctx.connection.requestRejection({ headers: req.headers })
+  }
 
   ctx.effect(() => ctx.webServer.register({
     kind: 'prefix',
     path: API_ROUTE,
     handler: async (req, res) => {
       try {
+        const rejection = legacyRequestRejection(req)
+        if (rejection !== undefined) {
+          res.writeHead(rejection, {
+            'Cache-Control': 'no-store',
+            'Content-Type': 'text/plain; charset=utf-8',
+          })
+          res.end(rejection === 401 ? 'unauthorized' : 'forbidden')
+          return
+        }
         await handleRequest(req, res, store)
       } catch (error) {
         if (error instanceof BoardValidationError) {
