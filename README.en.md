@@ -58,13 +58,13 @@ Completed tasks stay in permanent local history, sorted by completion time and s
 Once published to npm, install from the DSH plugin marketplace by searching for **Daily task board** / **Task board**, or use the DSH CLI:
 
 ```sh
-dsh plugin add dsh-task-board
+dsh plugin add @chang904105072/dsh-task-board
 ```
 
 pnpm does not automatically select versions published within the last 24 hours. To try a fresh release immediately, name the exact version:
 
 ```sh
-dsh plugin add dsh-task-board@1.2.0
+dsh plugin add @chang904105072/dsh-task-board@1.2.1
 ```
 
 ## Compatibility
@@ -144,7 +144,7 @@ The page header offers three view tabs: **Board**, **Gantt**, and **Archive**. C
 
 This repository is ready for the [awesome-dsh-plugin contributing guide](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/blob/main/contributing.md):
 
-- npm package: `dsh-task-board` (available, unscoped, MIT licensed, no install scripts or third-party runtime dependencies).
+- npm package: `@chang904105072/dsh-task-board` (scoped, MIT licensed, no install scripts or third-party runtime dependencies; the unscoped name `dsh-task-board` was rejected by npm as too similar to an existing package).
 - GitHub repository: `https://github.com/ArberChang/dsh-task-board`; `repository` in `package.json` matches it.
 - Product screenshots: `assets/screenshots/{board,gantt,archive}.png`, declared in the root `screenshots.json` for marketplace storefronts.
 - Community catalog entry: `publish/ArberChang__dsh-task-board.yml`. For the awesome-dsh-plugin PR, copy this single file to `data/plugins/ArberChang__dsh-task-board.yml`; do not edit generated READMEs or hand-write an `npm:` key. The GitHub repository must be public, at least one day old, and carry the `dsh-plugin` topic.
@@ -163,7 +163,7 @@ npm login --registry=https://registry.npmjs.org/
 npm publish --registry=https://registry.npmjs.org/
 ```
 
-After publishing, verify with `npm view dsh-task-board version dist.tarball --registry=https://registry.npmjs.org/`; a brand-new package may need a few minutes. Then fork awesome-dsh-plugin, add `data/plugins/ArberChang__dsh-task-board.yml` on a branch, and open the PR. The dsh-market app automatically reads the merged catalog; no PR against dsh-market is needed.
+After publishing, verify with `npm view @chang904105072/dsh-task-board version dist.tarball --registry=https://registry.npmjs.org/`; a brand-new package may need a few minutes. Then fork awesome-dsh-plugin, add `data/plugins/ArberChang__dsh-task-board.yml` on a branch, and open the PR. The dsh-market app automatically reads the merged catalog; no PR against dsh-market is needed.
 
 ## Verification
 

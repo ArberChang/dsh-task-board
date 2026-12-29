@@ -58,13 +58,13 @@ DeepSeek Harness 本地日常任务管理插件 · 看板拖动 · 甘特图规�
 发布到 npm 后，可在 DSH 的插件市场搜索「任务看板 / Task board」安装，或使用 DSH CLI：
 
 ```sh
-dsh plugin add dsh-task-board
+dsh plugin add @chang904105072/dsh-task-board
 ```
 
 刚发布 24 小时内的版本，pnpm 不会自动选用；此时请指定确切版本：
 
 ```sh
-dsh plugin add dsh-task-board@1.2.0
+dsh plugin add @chang904105072/dsh-task-board@1.2.1
 ```
 
 ## 兼容范围
@@ -144,7 +144,7 @@ dsh plugin add dsh-task-board@1.2.0
 
 本仓库已按 [awesome-dsh-plugin 贡献指南](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/blob/main/contributing.md) 准备好发布资源：
 
-- npm 包名：`dsh-task-board`（未占用、无作用域，MIT 许可证，无安装脚本与第三方运行时依赖）。
+- npm 包名：`@chang904105072/dsh-task-board`（作用域包，MIT 许可证，无安装脚本与第三方运行时依赖；无作用域名 `dsh-task-board` 因与已有包过于相似被 npm 拒绝）。
 - GitHub 仓库：`https://github.com/ArberChang/dsh-task-board`；`package.json` 的 `repository` 与市场条目一致。
 - 产品截图：`assets/screenshots/{board,gantt,archive}.png`，并通过仓库根目录 `screenshots.json` 声明，供插件市场展示。
 - 社区目录条目：`publish/ArberChang__dsh-task-board.yml`；向 awesome-dsh-plugin 提交 PR 时，把该文件复制为仓库中的 `data/plugins/ArberChang__dsh-task-board.yml`。
@@ -164,7 +164,7 @@ npm login --registry=https://registry.npmjs.org/
 npm publish --registry=https://registry.npmjs.org/
 ```
 
-发布后使用 `npm view dsh-task-board version dist.tarball --registry=https://registry.npmjs.org/` 核对 `latest` 与 tarball 可用；新包首次发布可能需要等待几分钟。随后 fork awesome-dsh-plugin，分支中添加 `data/plugins/ArberChang__dsh-task-board.yml` 并创建 PR。`dsh-market` 会自动读取合并后的目录，不需要向 dsh-market 仓库提 PR。
+发布后使用 `npm view @chang904105072/dsh-task-board version dist.tarball --registry=https://registry.npmjs.org/` 核对 `latest` 与 tarball 可用；新包首次发布可能需要等待几分钟。随后 fork awesome-dsh-plugin，分支中添加 `data/plugins/ArberChang__dsh-task-board.yml` 并创建 PR。`dsh-market` 会自动读取合并后的目录，不需要向 dsh-market 仓库提 PR。
 
 ## 验证
 

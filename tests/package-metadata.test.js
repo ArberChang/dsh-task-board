@@ -9,10 +9,10 @@ const readText = relativePath => readFileSync(join(root, relativePath), 'utf8')
 const packageJson = JSON.parse(readText('package.json'))
 
 test('package metadata is publish-ready and matches the repository and license', () => {
-  assert.equal(packageJson.name, 'dsh-task-board')
+  assert.equal(packageJson.name, '@chang904105072/dsh-task-board')
   assert.equal(packageJson.private, undefined, 'a publishable package must not be private')
   assert.match(packageJson.version, /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/)
-  assert.equal(packageJson.version, '1.2.0')
+  assert.equal(packageJson.version, '1.2.1')
   assert.equal(packageJson.license, 'MIT')
   assert.equal(packageJson.author, 'ArberChang')
   assert.equal(packageJson.repository?.type, 'git')
@@ -30,7 +30,7 @@ test('package metadata is publish-ready and matches the repository and license',
   assert.equal(packageJson.dependencies, undefined, 'the plugin has no third-party runtime dependencies')
   assert.equal(packageJson.dsh.bundle.patch, './cordis.patch.yml')
   assert.equal(packageJson.dsh.client.platform, 'web')
-  assert.equal(readText('cordis.patch.yml'), "- insert:\n    - id: dsh-task-board\n      name: dsh-task-board\n".replace(/\n$/, '') + '\n')
+  assert.equal(readText('cordis.patch.yml'), "- insert:\n    - id: dsh-task-board\n      name: '@chang904105072/dsh-task-board'\n".replace(/\n$/, '') + '\n')
   for (const exported of ['.', './client', './locale/*.json', './icon']) {
     assert.ok(packageJson.exports[exported], `missing export ${exported}`)
   }
@@ -49,12 +49,13 @@ test('package metadata is publish-ready and matches the repository and license',
   assert.match(readText('.gitignore'), /node_modules\/[\s\S]*\*\.tgz/)
   const changelog = readText('CHANGELOG.md')
   assert.ok(changelog.includes(`## [${packageJson.version}]`), 'CHANGELOG must contain the current package version')
-  assert.ok(changelog.includes('## [1.1.3]'), 'CHANGELOG must retain the previous release')
+  assert.ok(changelog.includes('## [1.2.0]'), 'CHANGELOG must retain the 1.2.0 release')
+  assert.ok(changelog.includes('## [1.1.3]'), 'CHANGELOG must retain the 1.1.3 release')
   assert.ok(changelog.includes('## [1.1.2]'), 'CHANGELOG must retain the badge-layout release')
   assert.ok(changelog.includes('## [1.1.1]'), 'CHANGELOG must retain the sidebar-fix release')
   assert.ok(changelog.includes('## [1.1.0]'), 'CHANGELOG must retain the initial 1.1 line')
-  assert.ok(readText('README.md').includes(`dsh plugin add dsh-task-board@${packageJson.version}`))
-  assert.ok(readText('README.en.md').includes(`dsh plugin add dsh-task-board@${packageJson.version}`))
+  assert.ok(readText('README.md').includes(`dsh plugin add ${packageJson.name}@${packageJson.version}`))
+  assert.ok(readText('README.en.md').includes(`dsh plugin add ${packageJson.name}@${packageJson.version}`))
 })
 
 test('screenshots manifest and README reference existing, valid PNG product screenshots', () => {

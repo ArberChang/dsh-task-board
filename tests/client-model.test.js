@@ -29,7 +29,7 @@ try {
   if (previousWindow === undefined) delete globalThis.window
   else globalThis.window = previousWindow
 }
-assert.equal(packageName, 'dsh-task-board')
+assert.equal(packageName, '@chang904105072/dsh-task-board')
 assert.equal(captured.id, packageName, 'the client module id must match the package name used by the DSH client graph')
 const reactStub = { createElement: () => ({}), useState() {}, useEffect() {}, useMemo() {}, useRef() {} }
 const client = captured.factory(name => {

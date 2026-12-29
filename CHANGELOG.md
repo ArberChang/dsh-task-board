@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. Versions follow [Semantic Versioning](https://semver.org/), and this project uses the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) structure.
 
+## [1.2.1] - 2026-12-29
+
+### Fixed
+
+- Scope the npm package as `@chang904105072/dsh-task-board`; npm rejected the unscoped `dsh-task-board` name as too similar to the existing `dsh-taskboard` package.
+- Align the client module loader id, Cordis row package name, tests, README install commands, and publishing examples with the scoped package name. Runtime behavior and the existing local data format are unchanged.
+
 ## [1.2.0] - 2026-12-28
 
 ### Added
